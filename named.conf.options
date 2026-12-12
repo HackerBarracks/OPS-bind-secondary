@@ -1,0 +1,40 @@
+// OPS300 bind-secondary v2 - authoritative secondary for lab.ajarrah.300.ops
+
+acl "labnet" {
+    192.168.29.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on-v6 { none; };
+
+    // Authoritative only - no recursive lookups for anyone
+    recursion no;
+
+    // CIS 3.2 - no recursion for anyone
+    allow-recursion { none; };
+
+    // CIS 3.3 - who may query at all
+    allow-query { localhost; labnet; };
+
+    // CIS 3.4 - who may receive cached answers
+    allow-query-cache { localhost; labnet; };
+
+    // CIS 3.1 - ignore link-local, multicast, and unused private ranges
+    blackhole {
+        10/8;
+        172.16/12;
+        224/8;
+        169.254/16;
+    };
+
+    // Zone transfers from this copy also require the transfer key
+    allow-transfer { key "xfer-key"; };
+
+    // Only the primary sends NOTIFY messages; secondaries stay quiet
+    notify no;
+};
+
+// No remote-control channel - nothing manages this server remotely
+controls { };

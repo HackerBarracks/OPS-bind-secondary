@@ -1,0 +1,21 @@
+// TSIG key shared with the primary (dns.lab), used to sign zone transfers.
+// The key is NOT in this repository or the image: mount it at run time with
+//   -v ~/bind-secondary/xfer.key:/etc/bind/xfer.key:ro
+include "/etc/bind/xfer.key";
+
+// Sign every message sent to the primary with that key
+server 192.168.29.10 {
+    keys { "xfer-key"; };
+};
+
+zone "lab.ajarrah.300.ops" {
+    type secondary;
+    primaries { 192.168.29.10; };
+    file "/var/cache/bind/db.lab.ajarrah.300.ops";
+};
+
+zone "29.168.192.in-addr.arpa" {
+    type secondary;
+    primaries { 192.168.29.10; };
+    file "/var/cache/bind/db.29.168.192";
+};

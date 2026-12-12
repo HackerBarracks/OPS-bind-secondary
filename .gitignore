@@ -1,0 +1,2 @@
+# Never commit TSIG keys or other secrets
+*.key
