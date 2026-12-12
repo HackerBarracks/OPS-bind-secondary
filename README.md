@@ -15,7 +15,7 @@ podman run -d --name bind-sec \
   -v ~/bind-secondary/xfer.key:/etc/bind/xfer.key:ro \
   -v /var/cache/bind-sec:/var/cache/bind \
   -p 30053:53/tcp -p 30053:53/udp \
-  registry.assign.ajarrah.300.ops:5000/bPipeline trigger testind-secondary:<tag>
+  registry.assign.ajarrah.300.ops:5000/bind-secondary:<tag>
 ```
 
 ## Pipeline
